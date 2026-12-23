@@ -1,6 +1,6 @@
 **English** | [한국어](#korean)
 
-# JoJo's Bizarre Dungeon Save Editor
+# JoJo's Bizarre Dungeon Save Editor (죠기던 세이브 에디터)
 
 An unofficial Windows editor for `game.dat` from JoJo’s Bizarre Dungeon (죠기던), a Shattered Pixel Dungeon mod. The steps below assume BlueStacks. Run `spd_editor_en.pyw` for the English interface or `spd_editor.pyw` for Korean.
 
@@ -71,7 +71,7 @@ Run `make_exe.py` while connected to the internet. It creates `dist/SPD_Editor.e
 
 <a id="korean"></a>
 
-# 죠죠의 기묘한 던전 세이브 에디터
+# 죠기던 세이브 에디터 (죠죠의 기묘한 던전)
 
 Shattered Pixel Dungeon 모드 ‘죠죠의 기묘한 던전(죠기던)’의 `game.dat`를 고치는 비공식 Windows용 에디터입니다. BlueStacks 사용을 기준으로 설명합니다.
 
