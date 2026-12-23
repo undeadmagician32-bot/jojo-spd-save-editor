@@ -2,7 +2,7 @@
 
 # JoJo's Bizarre Dungeon Save Editor
 
-An unofficial Windows editor for `game.dat` from JoJo’s Bizarre Dungeon (죠기던), a Shattered Pixel Dungeon mod. The steps below assume BlueStacks. The editor’s interface is in Korean.
+An unofficial Windows editor for `game.dat` from JoJo’s Bizarre Dungeon (죠기던), a Shattered Pixel Dungeon mod. The steps below assume BlueStacks. Run `spd_editor_en.pyw` for the English interface or `spd_editor.pyw` for Korean.
 
 ![Editor screen](docs/screenshot.png)
 
@@ -10,12 +10,13 @@ An unofficial Windows editor for `game.dat` from JoJo’s Bizarre Dungeon (죠�
 - Edit health, strength, level, gold and alchemical energy
 - Edit upgrade level, quantity, curse and enchantment/glyph of equipment and bag items
 - Search, add and delete items, create bags, edit item JSON
+- Shows used and maximum slots for each bag and blocks adding to a full one
 
 ## New to GitHub? Download here
 You do not need an account for a public repository.
 
 1. Open the [latest release](../../releases/latest).
-2. Under **Assets**, click `SPD_Editor_v1.0.0.zip`. (“Source code” is not what you need.)
+2. Under **Assets**, click `SPD_Editor_v1.3.1.zip`. (“Source code” is not what you need.)
 3. In your Downloads folder, right-click the ZIP and choose **Extract All**.
 4. Open the extracted folder and follow the steps below.
 
@@ -28,8 +29,8 @@ You do not need an account for a public repository.
 2. Copy `game.dat` from the folder below to the BlueStacks shared folder. Keep an original copy on your PC.
    `/data/data/com.shatteredpixel.shatteredpixeldungeon7/files/game1/`
 3. Download and extract the program (see “New to GitHub?” above).
-4. Double-click `spd_editor.pyw`.
-5. Click **세이브 열기** (Open save), make your changes, then click **저장** (Save). The original is kept as `game.dat.bak`.
+4. Double-click `spd_editor_en.pyw`.
+5. Click **Open save**, make your changes, then click **Save**. The original is kept as `game.dat.bak`.
 6. With the game still closed, copy the edited `game.dat` over the existing one. **Overwrite it; do not delete the old file first.**
 7. Start the game and check that the save loads and saves normally. If it does, you are done.
 
@@ -54,14 +55,14 @@ Run `make_exe.py` while connected to the internet. It creates `dist/SPD_Editor.e
 ## Troubleshooting
 | Problem | What to check |
 |---|---|
-| Double-clicking does nothing | Python is installed. Run `python spd_editor.pyw` in Command Prompt |
+| Double-clicking does nothing | Python is installed. Run `python spd_editor_en.pyw` in Command Prompt |
 | The game cannot read the save | Restore your backup, then check the file name, permissions and that the files belong to the same run |
 | Changes do not appear | The game was closed and the slot number is right |
 
 ## Caution
 - Always back up. Not every item and value has been tested in the game.
 - Very large values can cause game errors.
-- Item names and icons were extracted from one APK version and may differ in others. Names are shown in Korean.
+- Item names and icons were extracted from one APK version and may differ in others. The English version shows the internal class name followed by the mod’s Korean name.
 
 ## Credits and license
 [Shattered Pixel Dungeon](https://github.com/00-Evan/shattered-pixel-dungeon) is a GPL-3.0 project. The UI layout follows [SPUD](https://github.com/Infinixius/spud). Rights to item names and icons belong to their respective creators. This tool is not affiliated with the game’s makers.
@@ -80,12 +81,13 @@ Shattered Pixel Dungeon 모드 ‘죠죠의 기묘한 던전(죠기던)’의 `g
 - 체력, 힘, 레벨, 골드, 연금 에너지 수정
 - 장비와 가방 아이템의 강화, 개수, 저주, 인챈트·상형문자 수정
 - 아이템 검색·추가·삭제, 가방 만들기, JSON 직접 편집
+- 가방별 사용 칸과 최대 칸 표시, 가득 차면 추가 차단
 
 ## GitHub가 처음이라면 여기서 내려받기
 공개 저장소라면 계정이 없어도 됩니다.
 
 1. [최신 릴리스](../../releases/latest)를 엽니다.
-2. **Assets** 아래의 `SPD_Editor_v1.0.0.zip`을 누릅니다. (“Source code”는 받지 않아도 됩니다.)
+2. **Assets** 아래의 `SPD_Editor_v1.3.1.zip`을 누릅니다. (“Source code”는 받지 않아도 됩니다.)
 3. 다운로드 폴더에서 ZIP을 마우스 오른쪽 버튼으로 누르고 **압축 풀기**를 선택합니다.
 4. 압축을 푼 폴더를 열고 아래 순서를 따릅니다.
 

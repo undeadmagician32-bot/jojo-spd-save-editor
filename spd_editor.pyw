@@ -12,7 +12,7 @@ ENCH = ("items.weapon.enchantments.", "items.weapon.curses.", "items.armor.glyph
 BAGS = [("배낭", None), ("벨벳 주머니(잡동사니)", "items.bags.VelvetPouch"),
         ("두루마리 가방", "items.bags.ScrollHolder"), ("물약 가방", "items.bags.PotionBandolier"),
         ("마법 탄띠", "items.bags.MagicalHolster")]
-FILTERS = {BAGS[1][1]: ("items.stones.", "items.Stylus", "items.Torch", "items.food.Blandfruit", "plants."),
+FILTERS = {BAGS[1][1]: ("items.stones.", "items.quest.Jojo", "items.quest.GooBlob", "items.quest.MetalShard"),
            BAGS[2][1]: ("items.scrolls.", "items.spells."),
            BAGS[3][1]: ("items.potions.", "items.LiquidMetal"),
            BAGS[4][1]: ("items.wands.", "items.weapon.missiles.", "items.bombs.")}
@@ -171,13 +171,31 @@ def add_dialog(items, bag):
     ttk.Button(win, text="추가", command=add).pack()
     fill()
 
+def limit(cls, items):
+    if cls:
+        return 19
+    bags = sum(rel(i.get("__className", "")).startswith("items.bags.") for i in items)
+    return 20 + bags - (1 if data["hero"].get("second_wep") else 0)
+
 def heading(text):
     tk.Label(body, text=text, bg=BG, fg=FG, font=("", 16, "bold")).grid(sticky="w", pady=(18, 6))
 
 def section(title, cls):
-    heading(title)
     inv = data["hero"].setdefault("inventory", [])
     bag = next((i for i in inv if cls and rel(i.get("__className", "")) == cls), None)
+    items = bag.setdefault("inventory", []) if bag else inv if not cls else []
+    used, cap = len(items), limit(cls, items)
+    state = "  (초과)" if used > cap else "  (가득 참)" if used == cap else f"  (남은 칸 {cap - used})"
+    text = title if cls and not bag else f"{title}  {used} / {cap}칸{state}"
+    if cls:
+        heading(text)
+    else:
+        # 배낭 제목 바로 옆에 칸 수 계산 방식 표시
+        head = tk.Frame(body, bg=BG)
+        head.grid(sticky="w", pady=(18, 6))
+        tk.Label(head, text=text, bg=BG, fg=FG, font=("", 16, "bold")).pack(side="left")
+        tk.Label(head, text="최대 칸: 기본 20 + 가진 가방 수" + (" (보조 무기가 1칸 사용 중)" if data["hero"].get("second_wep") else ""), bg=BG,
+                 fg="#aaaaaa").pack(side="left", padx=12)
     frame = tk.Frame(body, bg=BG)
     frame.grid(sticky="w")
     if cls and not bag:
@@ -187,9 +205,9 @@ def section(title, cls):
             build()
         ttk.Button(frame, text="가방 만들기", command=create).grid()
         return
-    items = bag.setdefault("inventory", []) if bag else inv
     table(frame, items)
-    ttk.Button(frame, text="아이템 추가", command=lambda: add_dialog(items, cls)).grid(row=1, sticky="e", pady=6)
+    ttk.Button(frame, text="아이템 추가", command=lambda: add_dialog(items, cls),
+               state="disabled" if used >= cap else "normal").grid(row=1, sticky="e", pady=6)
 
 def build():
     top_pos = canvas.yview()[0]
