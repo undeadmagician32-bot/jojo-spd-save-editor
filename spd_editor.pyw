@@ -37,14 +37,19 @@ def icon(index):
         cache[index] = img
     return cache[index]
 
+EXO = {"ScrollOfEnchantment": "ScrollOfUpgrade", "ScrollOfDivination": "ScrollOfIdentify", "ScrollOfAntiMagic": "ScrollOfRemoveCurse", "ScrollOfPrismaticImage": "ScrollOfMirrorImage", "ScrollOfMysticalEnergy": "ScrollOfRecharging", "ScrollOfPassage": "ScrollOfTeleportation", "ScrollOfSirensSong": "ScrollOfLullaby", "ScrollOfForesight": "ScrollOfMagicMapping", "ScrollOfChallenge": "ScrollOfRage", "ScrollOfPsionicBlast": "ScrollOfRetribution", "ScrollOfDread": "ScrollOfTerror", "ScrollOfMetamorphosis": "ScrollOfTransmutation", "PotionOfMastery": "PotionOfStrength", "PotionOfShielding": "PotionOfHealing", "PotionOfMagicalSight": "PotionOfMindVision", "PotionOfSnapFreeze": "PotionOfFrost", "PotionOfDragonsBreath": "PotionOfLiquidFlame", "PotionOfCorrosiveGas": "PotionOfToxicGas", "PotionOfStamina": "PotionOfHaste", "PotionOfShroudingFog": "PotionOfInvisibility", "PotionOfStormClouds": "PotionOfLevitation", "PotionOfEarthenArmor": "PotionOfParalyticGas", "PotionOfCleansing": "PotionOfPurity", "PotionOfDivineInspiration": "PotionOfExperience"}
+
 def item_icon(cls):
     r = rel(cls)
     simple = r.split(".")[-1]
+    # 상위 두루마리·물약은 짝이 되는 기본 아이템의 그림에서 16칸 뒤를 사용
+    offset = 16 if simple in EXO else 0
+    simple = EXO.get(simple, simple)
     for prefix, base in (("PotionOf", "Potion"), ("ScrollOf", "Scroll"), ("RingOf", "Ring")):
-        if data and simple.startswith(prefix):
-            key = base + ":" + str(data.get(simple + "_label"))
-            if key in LABELS:
-                return icon(LABELS[key])
+        if simple.startswith(prefix):
+            key = base + ":" + str(data.get(simple + "_label") if data else None)
+            index = LABELS.get(key, next(v for k, v in LABELS.items() if k.startswith(base + ":")))
+            return icon(index + offset)
     return icon(ICONS.get(r, 0))
 
 def number(parent, box, key, width=6, default=0):
