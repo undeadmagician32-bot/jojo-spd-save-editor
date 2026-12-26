@@ -1,0 +1,8 @@
+*.dat
+*.bak
+*.tmp
+*.apk
+build/
+dist/
+*.spec
+__pycache__/

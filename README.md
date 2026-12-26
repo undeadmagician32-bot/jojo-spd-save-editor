@@ -1,6 +1,6 @@
 **English** | [한국어](#korean)
 
-# JoJo's Bizarre Dungeon Save Editor
+# JoJo's Bizarre Dungeon Save Editor (죠기던 세이브 에디터)
 
 An unofficial Windows editor for `game.dat` from JoJo’s Bizarre Dungeon (죠기던), a Shattered Pixel Dungeon mod. The steps below assume BlueStacks. Run `spd_editor_en.pyw` for the English interface or `spd_editor.pyw` for Korean.
 
@@ -16,7 +16,7 @@ An unofficial Windows editor for `game.dat` from JoJo’s Bizarre Dungeon (죠�
 You do not need an account for a public repository.
 
 1. Open the [latest release](../../releases/latest).
-2. Under **Assets**, click `SPD_Editor_v1.3.2.zip`. (“Source code” is not what you need.)
+2. Under **Assets**, click `SPD_Editor_v1.6.1.zip`. (“Source code” is not what you need.)
 3. In your Downloads folder, right-click the ZIP and choose **Extract All**.
 4. Open the extracted folder and follow the steps below.
 
@@ -71,7 +71,7 @@ Run `make_exe.py` while connected to the internet. It creates `dist/SPD_Editor.e
 
 <a id="korean"></a>
 
-# 죠죠의 기묘한 던전 세이브 에디터
+# 죠기던 세이브 에디터 (죠죠의 기묘한 던전)
 
 Shattered Pixel Dungeon 모드 ‘죠죠의 기묘한 던전(죠기던)’의 `game.dat`를 고치는 비공식 Windows용 에디터입니다. BlueStacks 사용을 기준으로 설명합니다.
 
@@ -87,7 +87,7 @@ Shattered Pixel Dungeon 모드 ‘죠죠의 기묘한 던전(죠기던)’의 `g
 공개 저장소라면 계정이 없어도 됩니다.
 
 1. [최신 릴리스](../../releases/latest)를 엽니다.
-2. **Assets** 아래의 `SPD_Editor_v1.3.2.zip`을 누릅니다. (“Source code”는 받지 않아도 됩니다.)
+2. **Assets** 아래의 `SPD_Editor_v1.6.1.zip`을 누릅니다. (“Source code”는 받지 않아도 됩니다.)
 3. 다운로드 폴더에서 ZIP을 마우스 오른쪽 버튼으로 누르고 **압축 풀기**를 선택합니다.
 4. 압축을 푼 폴더를 열고 아래 순서를 따릅니다.
 
